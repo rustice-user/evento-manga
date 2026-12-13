@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS evento_manga.registrations (
   checked_in_at timestamptz,
   cancelled_at timestamptz
 );
+-- Idioma preferido para acompanhar o encontro: pt | es | ambos (para organizar a tradução).
+ALTER TABLE evento_manga.registrations ADD COLUMN IF NOT EXISTS lang text CHECK (lang IN ('pt','es','ambos'));
 CREATE UNIQUE INDEX IF NOT EXISTS registrations_active_email ON evento_manga.registrations (lower(email)) WHERE status <> 'cancelled';
 CREATE INDEX IF NOT EXISTS registrations_status ON evento_manga.registrations (status, created_at);
 
@@ -80,6 +82,7 @@ DECLARE
   v_email text := lower(evento_manga.clean(p->>'email', 160));
   v_phone text := nullif(evento_manga.clean(p->>'phone', 40), '');
   v_how text := nullif(evento_manga.clean(p->>'how_heard', 200), '');
+  v_lang text := CASE WHEN p->>'lang' IN ('pt','es','ambos') THEN p->>'lang' END;
   v_seats int;
   v_taken int;
   v_remaining int;
@@ -132,8 +135,8 @@ BEGIN
   END IF;
 
   FOR i IN 1..5 LOOP
-    INSERT INTO evento_manga.registrations (code, name, email, phone, seats, status, how_heard)
-    VALUES (evento_manga.new_code(), v_name, v_email, v_phone, v_seats, v_status, v_how)
+    INSERT INTO evento_manga.registrations (code, name, email, phone, seats, status, how_heard, lang)
+    VALUES (evento_manga.new_code(), v_name, v_email, v_phone, v_seats, v_status, v_how, v_lang)
     ON CONFLICT (code) DO NOTHING
     RETURNING * INTO r;
     EXIT WHEN r.id IS NOT NULL;

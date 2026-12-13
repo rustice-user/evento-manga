@@ -74,7 +74,7 @@ async function route(req) {
     const b = await body(req);
     const r = await call('register', JSON.stringify(b));
     if (r.http === 201) {
-      r.email_sent = await sendTicketEmail({ email: String(b.email).trim(), ...r.ticket, origin: new URL(req.url).origin });
+      r.email_sent = await sendTicketEmail({ email: String(b.email).trim(), ...r.ticket, origin: new URL(req.url).origin, lang: b.lang });
     }
     return json(r);
   }

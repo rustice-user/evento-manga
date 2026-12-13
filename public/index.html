@@ -119,49 +119,52 @@
   footer .big{font-family:Anton;font-size:28px;letter-spacing:.08em}
   footer .big span{color:var(--yellow);margin:0 10px}
   .hidden{display:none!important}
+  .langs{margin-left:auto;display:flex;gap:4px}
+  .langs button{font:inherit;font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--muted);background:transparent;border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;cursor:pointer}
+  .langs button[aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
   @media print{body{background:#fff}.no-print{display:none!important}.ticket{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top no-print"><span class="v">V</span> Vineyard Church Barcelona</header>
+  <header class="top no-print"><span class="v">V</span> Vineyard Church Barcelona<span class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="pt" lang="pt">PT</button><button type="button" data-lang="es" lang="es">ES</button></span></header>
 
   <!-- ========= LANDING ========= -->
   <main id="landing">
     <div class="hero">
-      <img class="poster" src="%POSTER_URL%" onerror="this.remove()" alt="Cartaz: Luciano Manga, ex-vocalista da Oficina G3, 3 de janeiro, 17h às 19h, Vineyard Church Barcelona" width="760" height="1140">
+      <img class="poster" id="poster" src="%POSTER_URL%" onerror="this.remove()" alt="Cartaz: Luciano Manga, ex-vocalista da Oficina G3, 3 de janeiro, 17h às 19h, Vineyard Church Barcelona" width="760" height="1140">
       <div>
-        <p class="quote">“Música, Palavra e uma vida em comunhão.”</p>
+        <p class="quote" data-i18n="quote">“Música, Palavra e uma vida em comunhão.”</p>
         <h1><span class="a">LUCIANO</span><span class="b">MANGA</span></h1>
-        <p class="roles">Ex-vocalista da Oficina G3<span>•</span>Pastor<span>•</span>Escritor</p>
+        <p class="roles" data-i18n="roles">Ex-vocalista da Oficina G3<span>•</span>Pastor<span>•</span>Escritor</p>
         <div class="facts">
-          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Dom, 3 de janeiro</div>
-          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>17h às 19h</div>
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="fDate">Dom, 3 de janeiro</span></div>
+          <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="fTime">17h às 19h</span></div>
           <a class="fact alt" href="https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Vineyard Church Barcelona</a>
         </div>
         <div class="meter" id="meter" aria-live="polite">
-          <div class="row"><span>Entrada <b style="color:var(--ink)">gratuita</b> · vagas limitadas</span><span id="meterOpen"></span></div>
+          <div class="row"><span data-i18n="free">Entrada <b style="color:var(--ink)">gratuita</b> · vagas limitadas</span><span id="meterOpen"></span></div>
           <div class="row" style="margin-top:4px"><strong id="meterNum">…</strong><span id="meterCap"></span></div>
           <div class="bar"><i id="meterBar"></i></div>
         </div>
-        <a class="btn primary" href="#inscricao">Garantir minha entrada →</a>
+        <a class="btn primary" href="#inscricao" data-i18n="cta">Garantir minha entrada →</a>
       </div>
     </div>
 
     <section class="block">
       <div class="grid2">
         <div>
-          <h2>Uma tarde de <em>Palavra</em> e <em>comunhão</em></h2>
-          <p class="lead">Para quem, em algum momento da vida, ouviu, acompanhou ou foi marcado pela música da Oficina G3. 🎸🇧🇷</p>
-          <p>Um encontro simples e próximo, com Palavra, comunhão e uma conversa muito especial com o Manga, relembrando um pouco de sua história na música, na igreja e na caminhada com Deus.</p>
-          <p>O Manga também fez parte do movimento Vineyard por 25 anos — vai ser muito especial poder ouvi-lo e receber essa palavra aqui em Barcelona.</p>
-          <p class="muted">A entrada é gratuita, mas o espaço é limitado: por isso pedimos que cada pessoa faça sua inscrição e apresente o ingresso (QR) na entrada.</p>
+          <h2 data-i18n="h2a">Uma tarde de <em>Palavra</em> e <em>comunhão</em></h2>
+          <p class="lead" data-i18n="leadA">Para quem, em algum momento da vida, ouviu, acompanhou ou foi marcado pela música da Oficina G3. 🎸🇧🇷</p>
+          <p data-i18n="p1">Um encontro simples e próximo, com Palavra, comunhão e uma conversa muito especial com o Manga, relembrando um pouco de sua história na música, na igreja e na caminhada com Deus.</p>
+          <p data-i18n="p2">O Manga também fez parte do movimento Vineyard por 25 anos — vai ser muito especial poder ouvi-lo e receber essa palavra aqui em Barcelona.</p>
+          <p class="muted" data-i18n="p3">A entrada é gratuita, mas o espaço é limitado: por isso pedimos que cada pessoa faça sua inscrição e apresente o ingresso (QR) na entrada.</p>
         </div>
         <div class="cards">
-          <div class="mini"><b>📖 Livro novo</b><p><i>A Secreta Melodia do Invisível</i> — sobre meditação e a dimensão do sagrado.</p></div>
-          <div class="mini"><b>👕 Camisetas</b><p>Sabe a camiseta de Romanos? O Manga vai trazer camisetas bem legais para vender.</p></div>
-          <div class="mini"><b>💬 Encaminhe!</b><p>Conhece alguém que curtiu a Oficina G3? Mande este link — quanto mais gente souber, melhor.</p>
-            <p style="margin-top:10px"><a class="btn ghost" id="shareBtn" href="#" style="padding:10px 14px;font-size:14px">Compartilhar no WhatsApp</a></p></div>
+          <div class="mini" data-i18n="book"><b>📖 Livro novo</b><p><i>A Secreta Melodia do Invisível</i> — sobre meditação e a dimensão do sagrado.</p></div>
+          <div class="mini" data-i18n="shirts"><b>👕 Camisetas</b><p>Sabe a camiseta de Romanos? O Manga vai trazer camisetas bem legais para vender.</p></div>
+          <div class="mini"><b data-i18n="fwdT">💬 Encaminhe!</b><p data-i18n="fwd">Conhece alguém que curtiu a Oficina G3? Mande este link — quanto mais gente souber, melhor.</p>
+            <p style="margin-top:10px"><a class="btn ghost" id="shareBtn" href="#" style="padding:10px 14px;font-size:14px" data-i18n="shareWa">Compartilhar no WhatsApp</a></p></div>
         </div>
       </div>
     </section>
@@ -169,34 +172,36 @@
     <section class="block" id="inscricao">
       <div class="grid2">
         <div>
-          <h2>Inscrição <em>gratuita</em></h2>
-          <p class="lead">Leva menos de um minuto. Você recebe na hora um ingresso com QR code para mostrar na entrada.</p>
-          <p class="muted">Vai com a família ou amigos? Escolha quantos lugares quer reservar. Se as vagas acabarem, você pode entrar na lista de espera.</p>
-          <p class="muted">Já se inscreveu e perdeu o ingresso? <button class="link" id="openLookup" type="button">Recuperar meu ingresso</button></p>
+          <h2 data-i18n="h2b">Inscrição <em>gratuita</em></h2>
+          <p class="lead" data-i18n="leadB">Leva menos de um minuto. Você recebe na hora um ingresso com QR code para mostrar na entrada.</p>
+          <p class="muted" data-i18n="family">Vai com a família ou amigos? Escolha quantos lugares quer reservar. Se as vagas acabarem, você pode entrar na lista de espera.</p>
+          <p class="muted"><span data-i18n="lost">Já se inscreveu e perdeu o ingresso?</span> <button class="link" id="openLookup" type="button" data-i18n="lostBtn">Recuperar meu ingresso</button></p>
         </div>
         <div class="card">
           <form id="regForm" novalidate>
             <div class="msg err" id="formErr" role="alert"></div>
-            <div class="f"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+            <div class="f"><label for="name" data-i18n="lName">Nome completo</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
             <div class="row2">
-              <div class="f"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
-              <div class="f"><label for="phone">WhatsApp <small>(com código do país)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+34 600 000 000" required></div>
+              <div class="f"><label for="email" data-i18n="lEmail">E-mail</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="160"></div>
+              <div class="f"><label for="phone" data-i18n="lPhone">WhatsApp <small>(com código do país)</small></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" placeholder="+34 600 000 000" required></div>
             </div>
-            <div class="f"><label>Quantos lugares? <small>(incluindo você)</small></label><div class="seats" id="seats" role="group" aria-label="Número de lugares"></div></div>
-            <div class="f"><label for="how">Como ficou sabendo? <small>(opcional)</small></label>
-              <select id="how" name="how_heard"><option value="">—</option><option>WhatsApp</option><option>Instagram</option><option>Amigos / família</option><option>Vineyard Barcelona</option><option>Outra igreja</option><option>Outro</option></select></div>
+            <div class="f"><label data-i18n="lSeats">Quantos lugares? <small>(incluindo você)</small></label><div class="seats" id="seats" role="group" aria-label="Número de lugares"></div></div>
+            <div class="f"><label for="how" data-i18n="lHow">Como ficou sabendo? <small>(opcional)</small></label>
+              <select id="how" name="how_heard"><option value="">—</option><option>WhatsApp</option><option>Instagram</option><option value="Amigos / família" data-i18n="oFriends">Amigos / família</option><option>Vineyard Barcelona</option><option value="Outra igreja" data-i18n="oChurch">Outra igreja</option><option value="Outro" data-i18n="oOther">Outro</option></select></div>
+            <div class="f"><label for="pref" data-i18n="lPref">Em que idioma prefere acompanhar o encontro? <small>(para organizarmos a tradução)</small></label>
+              <select id="pref" name="pref_lang" required><option value="pt">Português</option><option value="es">Español</option><option value="ambos" data-i18n="oBoth">Entendo os dois</option></select></div>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="f"><label class="check"><input type="checkbox" id="consent" required><span>Autorizo o uso dos meus dados apenas para a organização deste evento (controle de entrada e avisos sobre o encontro). Eles não serão compartilhados.</span></label></div>
-            <button class="btn primary" style="width:100%" id="submitBtn" type="submit">Confirmar inscrição</button>
+            <div class="f"><label class="check"><input type="checkbox" id="consent" required><span data-i18n="consent">Autorizo o uso dos meus dados apenas para a organização deste evento (controle de entrada e avisos sobre o encontro). Eles não serão compartilhados.</span></label></div>
+            <button class="btn primary" style="width:100%" id="submitBtn" type="submit" data-i18n="submit">Confirmar inscrição</button>
           </form>
 
           <form id="lookupForm" class="hidden" novalidate>
             <div class="msg err" id="lookupErr" role="alert"></div>
-            <p style="margin-top:0"><b>Recuperar ingresso</b></p>
-            <div class="f"><label for="lname">Primeiro nome</label><input id="lname" required></div>
-            <div class="f"><label for="lemail">E-mail usado na inscrição</label><input id="lemail" type="email" required></div>
-            <button class="btn primary" style="width:100%" type="submit">Buscar</button>
-            <p style="text-align:center;margin:12px 0 0"><button class="link" type="button" id="closeLookup">Voltar para a inscrição</button></p>
+            <p style="margin-top:0" data-i18n="lkTitle"><b>Recuperar ingresso</b></p>
+            <div class="f"><label for="lname" data-i18n="lkName">Primeiro nome</label><input id="lname" required></div>
+            <div class="f"><label for="lemail" data-i18n="lkEmail">E-mail usado na inscrição</label><input id="lemail" type="email" required></div>
+            <button class="btn primary" style="width:100%" type="submit" data-i18n="lkBtn">Buscar</button>
+            <p style="text-align:center;margin:12px 0 0"><button class="link" type="button" id="closeLookup" data-i18n="lkBack">Voltar para a inscrição</button></p>
           </form>
         </div>
       </div>
@@ -207,32 +212,32 @@
   <main id="ticketView" class="hidden" style="padding:10px 0 40px">
     <div class="msg info" id="ticketMsg" style="max-width:420px;margin:0 auto 16px"></div>
     <div class="ticket" id="ticket">
-      <div class="head"><small>Vineyard Church Barcelona · Ingresso</small><div class="t">LUCIANO <span>MANGA</span></div></div>
+      <div class="head"><small data-i18n="tHead">Vineyard Church Barcelona · Ingresso</small><div class="t">LUCIANO <span>MANGA</span></div></div>
       <div class="body">
         <div>
           <div class="who" id="tName"></div>
           <div class="meta" id="tSeats"></div>
-          <div class="meta">Dom, 3 de janeiro · 17h às 19h</div>
+          <div class="meta" data-i18n="tWhen">Dom, 3 de janeiro · 17h às 19h</div>
           <div style="margin-top:10px" id="tBadge"></div>
         </div>
         <div class="qr" id="tQr" aria-label="QR code do ingresso"></div>
       </div>
       <div class="perf"></div>
-      <div class="foot"><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#3a4a5e;font-weight:700">Código</div><div class="code" id="tCode"></div></div>
-        <div style="text-align:right;font-size:13px;color:#3a4a5e">Entrada<br><b>gratuita</b></div></div>
+      <div class="foot"><div><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#3a4a5e;font-weight:700" data-i18n="tCodeL">Código</div><div class="code" id="tCode"></div></div>
+        <div style="text-align:right;font-size:13px;color:#3a4a5e" data-i18n="tFree">Entrada<br><b>gratuita</b></div></div>
     </div>
     <p class="note" id="tNote">Faça uma captura de tela ou salve este link. Mostre o QR na entrada.</p>
     <div class="tactions no-print">
-      <button class="btn primary" id="dlBtn" type="button">Baixar entrada (imagem)</button>
-      <a class="btn ghost" id="icsBtn" href="#" download="luciano-manga-barcelona.ics">Adicionar ao calendário</a>
-      <a class="btn ghost" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona" target="_blank" rel="noopener">Como chegar</a>
-      <a class="btn ghost" id="shareTicket" href="#">Convidar amigos</a>
-      <button class="btn ghost" id="printBtn" type="button">Imprimir</button>
+      <button class="btn primary" id="dlBtn" type="button" data-i18n="dl">Baixar entrada (imagem)</button>
+      <a class="btn ghost" id="icsBtn" href="#" download="luciano-manga-barcelona.ics" data-i18n="ics">Adicionar ao calendário</a>
+      <a class="btn ghost" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona" target="_blank" rel="noopener" data-i18n="map">Como chegar</a>
+      <a class="btn ghost" id="shareTicket" href="#" data-i18n="invite">Convidar amigos</a>
+      <button class="btn ghost" id="printBtn" type="button" data-i18n="print">Imprimir</button>
     </div>
-    <p class="note no-print">Não vai poder ir? <button class="link" id="cancelBtn" type="button">Cancelar minha inscrição</button> e libere o lugar para outra pessoa.<br><a href="/" id="backHome">Voltar à página do evento</a></p>
+    <p class="note no-print"><span data-i18n="cant">Não vai poder ir?</span> <button class="link" id="cancelBtn" type="button" data-i18n="cancelBtn">Cancelar minha inscrição</button> <span data-i18n="cant2">e libere o lugar para outra pessoa.</span><br><a href="/" id="backHome" data-i18n="back">Voltar à página do evento</a></p>
   </main>
 
-  <footer class="no-print"><div class="big">PALAVRA<span>•</span>COMUNHÃO</div><p class="muted" style="margin:8px 0 0">❤️🇧🇷 Vineyard Church Barcelona</p></footer>
+  <footer class="no-print"><div class="big" data-i18n="foot">PALAVRA<span>•</span>COMUNHÃO</div><p class="muted" style="margin:8px 0 0">❤️🇧🇷 Vineyard Church Barcelona</p></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -242,12 +247,110 @@
   const API = '/api';
   const $ = (id) => document.getElementById(id);
   const siteUrl = location.origin + base;
-  let status = null, seats = 1, acceptWaitlist = false;
+  let status = null, seats = 1, acceptWaitlist = false, current = null;
 
-  const shareText = `Oi! Dia 3 de janeiro, 17h, tem um encontro com Luciano Manga (ex-vocalista da Oficina G3) na Vineyard Church Barcelona. Entrada gratuita, mas precisa se inscrever: ${siteUrl}`;
+  // ---- idioma (PT / ES) ----
+  // ?lang=es força espanhol; senão usa a última escolha, senão o idioma do navegador (es/ca -> ES).
+  const ES = {
+    quote: '“Música, Palabra y una vida en comunión.”',
+    roles: 'Exvocalista de Oficina G3<span>•</span>Pastor<span>•</span>Escritor',
+    fDate: 'Dom, 3 de enero', fTime: 'De 17:00 a 19:00 h',
+    free: 'Entrada <b style="color:var(--ink)">gratuita</b> · plazas limitadas',
+    cta: 'Reservar mi entrada →',
+    h2a: 'Una tarde de <em>Palabra</em> y <em>comunión</em>',
+    leadA: 'Para quien, en algún momento de su vida, haya escuchado, seguido o sido marcado por la música de Oficina G3, una de las bandas de rock cristiano más importantes de Sudamérica. 🎸',
+    p1: 'Un encuentro cercano y especial, con Palabra, comunión y una conversación muy interesante con Manga, en la que podremos conocer un poco más de su historia en la música, en la iglesia y en su caminar con Dios.',
+    p2: 'Manga también formó parte del movimiento Vineyard (La Viña) durante 25 años, así que será un verdadero privilegio poder escucharle y recibir todo lo que quiera compartir con nosotros aquí en Barcelona.',
+    p3: 'La entrada es gratuita, pero el aforo es limitado: por eso pedimos que cada persona se inscriba y muestre su entrada (QR) en la puerta.',
+    book: '<b>📖 Libro nuevo</b><p><i>La melodía secreta de lo invisible</i>, sobre la meditación y la dimensión de lo sagrado.</p>',
+    shirts: '<b>👕 Camisetas</b><p>¿Conoces la camiseta de Romanos? Manga traerá camisetas muy chulas para vender.</p>',
+    fwdT: '💬 ¡Compártelo!',
+    fwd: '¿Conoces a alguien que haya disfrutado de la música de Oficina G3? Envíale este enlace: ¡cuanta más gente lo sepa, mejor!',
+    shareWa: 'Compartir por WhatsApp',
+    h2b: 'Inscripción <em>gratuita</em>',
+    leadB: 'Te lleva menos de un minuto. Al momento recibirás una entrada con código QR para mostrar en la puerta.',
+    family: '¿Vienes con familia o amigos? Elige cuántas plazas quieres reservar. Si se agotan, puedes apuntarte a la lista de espera.',
+    lost: '¿Ya te inscribiste y has perdido la entrada?', lostBtn: 'Recuperar mi entrada',
+    lName: 'Nombre y apellidos', lEmail: 'Correo electrónico',
+    lPhone: 'WhatsApp <small>(con prefijo del país)</small>',
+    lSeats: '¿Cuántas plazas? <small>(contándote a ti)</small>',
+    lHow: '¿Cómo te enteraste? <small>(opcional)</small>',
+    oFriends: 'Amigos / familia', oChurch: 'Otra iglesia', oOther: 'Otro',
+    lPref: '¿En qué idioma prefieres seguir el encuentro? <small>(para organizar la traducción)</small>',
+    oBoth: 'Entiendo los dos',
+    consent: 'Autorizo el uso de mis datos solo para la organización de este evento (control de acceso y avisos sobre el encuentro). No se compartirán con nadie.',
+    submit: 'Confirmar inscripción',
+    lkTitle: '<b>Recuperar entrada</b>', lkName: 'Nombre', lkEmail: 'Correo usado en la inscripción',
+    lkBtn: 'Buscar', lkBack: 'Volver a la inscripción',
+    tHead: 'Vineyard Church Barcelona · Entrada', tWhen: 'Dom, 3 de enero · De 17:00 a 19:00 h',
+    tCodeL: 'Código', tFree: 'Entrada<br><b>gratuita</b>',
+    dl: 'Descargar entrada (imagen)', ics: 'Añadir al calendario', map: 'Cómo llegar',
+    invite: 'Invitar a amigos', print: 'Imprimir',
+    cant: '¿No puedes venir?', cancelBtn: 'Cancela tu inscripción', cant2: 'y libera la plaza para otra persona.',
+    back: 'Volver a la página del evento',
+    foot: 'PALABRA<span>•</span>COMUNIÓN',
+  };
+  // Mensagens de erro vindas do banco (em PT) -> ES.
+  const ERR_ES = [
+    [/^Informe seu nome\.$/, 'Escribe tu nombre.'],
+    [/^Informe um e-mail válido\.$/, 'Escribe un correo electrónico válido.'],
+    [/^Informe seu WhatsApp.*/, 'Escribe tu WhatsApp con el prefijo del país (ej.: +34 600 000 000).'],
+    [/^É preciso aceitar.*/, 'Hay que aceptar el uso de los datos para inscribirse.'],
+    [/^Escolha entre 1 e (\d+) lugares\.$/, 'Elige entre 1 y $1 plazas.'],
+    [/^Este WhatsApp já tem uma inscrição.*/, 'Este WhatsApp ya tiene una inscripción. Si eres tú, usa "Recuperar mi entrada" con el correo que usaste. Para traer a más personas, aumenta el número de plazas en la misma inscripción.'],
+    [/^As inscrições estão encerradas\.$/, 'Las inscripciones están cerradas.'],
+    [/^Só restam (\d+) lugar\(es\)\. Diminua a quantidade ou entre na lista de espera\.$/, 'Solo quedan $1 plaza(s). Reduce el número o apúntate a la lista de espera.'],
+    [/^Só restam (\d+) lugar\(es\)\. Diminua a quantidade\.$/, 'Solo quedan $1 plaza(s). Reduce el número.'],
+    [/^Lotado! Você pode entrar na lista de espera\.$/, '¡Completo! Puedes apuntarte a la lista de espera.'],
+    [/^Lotado!$/, '¡Completo!'],
+    [/^Pedido inválido\.$/, 'Petición no válida.'],
+    [/^Não encontrad[oa].*/, 'No hemos encontrado ninguna inscripción con ese nombre y correo.'],
+    [/^Erro no servidor.*/, 'Error del servidor. Inténtalo de nuevo en unos instantes.'],
+    [/^Sem conexão.*/, 'Sin conexión. Inténtalo de nuevo.'],
+  ];
+  const PT = {};
+  document.querySelectorAll('[data-i18n]').forEach((el) => { PT[el.dataset.i18n] = el.innerHTML; });
+  const META = {
+    pt: { title: document.title, desc: document.querySelector('meta[name=description]').content, alt: $('poster') ? $('poster').alt : '' },
+    es: { title: 'Luciano Manga en Barcelona · Inscripción',
+          desc: '3 de enero, de 17:00 a 19:00 h, Vineyard Church Barcelona. Entrada gratuita con inscripción: Palabra, comunión y una conversación con Luciano Manga, exvocalista de Oficina G3.',
+          alt: 'Cartel: Luciano Manga, exvocalista de Oficina G3, 3 de enero, de 17:00 a 19:00 h, Vineyard Church Barcelona' },
+  };
+  let lang = (() => {
+    const q = new URLSearchParams(location.search).get('lang');
+    if (q === 'es' || q === 'pt') return q;
+    try { const s = localStorage.getItem('manga_lang'); if (s === 'es' || s === 'pt') return s; } catch {}
+    return /^(es|ca|gl|eu)\b/i.test(navigator.language || '') ? 'es' : 'pt';
+  })();
+  const L = (pt, es) => (lang === 'es' ? es : pt);
+  const trErr = (msg) => { if (lang !== 'es' || !msg) return msg; for (const [re, es] of ERR_ES) if (re.test(msg)) return msg.replace(re, es); return msg; };
   const wa = (t) => 'https://wa.me/?text=' + encodeURIComponent(t);
-  $('shareBtn').href = wa(shareText); $('shareBtn').target = '_blank';
-  $('shareTicket').href = wa(shareText); $('shareTicket').target = '_blank';
+  function applyLang() {
+    document.documentElement.lang = L('pt-BR', 'es');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.dataset.i18n; el.innerHTML = lang === 'es' && ES[k] != null ? ES[k] : PT[k]; });
+    document.title = META[lang].title;
+    document.querySelector('meta[name=description]').content = META[lang].desc;
+    if ($('poster')) $('poster').alt = META[lang].alt;
+    document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (!$('pref').dataset.touched) $('pref').value = lang;
+    const link = siteUrl + (lang === 'es' ? '?lang=es' : '');
+    const shareText = L(`Oi! Dia 3 de janeiro, 17h, tem um encontro com Luciano Manga (ex-vocalista da Oficina G3) na Vineyard Church Barcelona. Entrada gratuita, mas precisa se inscrever: ${link}`,
+      `¡Hola! El domingo 3 de enero, a las 17:00 h, hay un encuentro con Luciano Manga (exvocalista de Oficina G3) en Vineyard Church Barcelona. La entrada es gratuita, pero hay que inscribirse: ${link}`);
+    $('shareBtn').href = wa(shareText); $('shareBtn').target = '_blank';
+    $('shareTicket').href = wa(shareText); $('shareTicket').target = '_blank';
+  }
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('manga_lang', l); } catch {}
+    const u = new URL(location.href);
+    if (l === 'es') u.searchParams.set('lang', 'es'); else u.searchParams.delete('lang');
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    applyLang();
+    if (current) renderTicket(current); else if (status) loadStatus();
+  }
+  document.querySelectorAll('.langs button').forEach((b) => { b.onclick = () => setLang(b.dataset.lang); });
+  $('pref').addEventListener('change', () => { $('pref').dataset.touched = '1'; });
+  applyLang();
 
   async function api(path, opts = {}) {
     const res = await fetch(API + path, { headers: { 'Content-Type': 'application/json' }, ...opts });
@@ -263,19 +366,19 @@
     const pct = data.capacity ? Math.min(100, 100 * (data.capacity - data.remaining) / data.capacity) : 100;
     $('meterBar').style.width = pct + '%';
     if (!data.open) {
-      $('meterNum').textContent = 'Inscrições encerradas';
+      $('meterNum').textContent = L('Inscrições encerradas', 'Inscripciones cerradas');
       $('meterCap').textContent = '';
     } else if (data.remaining > 0) {
-      $('meterNum').textContent = data.remaining + (data.remaining === 1 ? ' lugar disponível' : ' lugares disponíveis');
-      $('meterCap').textContent = 'de ' + data.capacity;
+      $('meterNum').textContent = data.remaining + (data.remaining === 1 ? L(' lugar disponível', ' plaza disponible') : L(' lugares disponíveis', ' plazas disponibles'));
+      $('meterCap').textContent = L('de ', 'de ') + data.capacity;
     } else {
-      $('meterNum').textContent = 'Lotado';
-      $('meterCap').textContent = data.waitlist_enabled ? 'lista de espera aberta' : '';
+      $('meterNum').textContent = L('Lotado', 'Completo');
+      $('meterCap').textContent = data.waitlist_enabled ? L('lista de espera aberta', 'lista de espera abierta') : '';
     }
     renderSeats();
     $('submitBtn').disabled = !data.open;
-    if (!data.open) $('submitBtn').textContent = 'Inscrições encerradas';
-    else if (data.remaining <= 0 && data.waitlist_enabled) $('submitBtn').textContent = 'Entrar na lista de espera';
+    if (!data.open) $('submitBtn').textContent = L('Inscrições encerradas', 'Inscripciones cerradas');
+    else if (data.remaining <= 0 && data.waitlist_enabled) $('submitBtn').textContent = L('Entrar na lista de espera', 'Apuntarme a la lista de espera');
   }
 
   function renderSeats() {
@@ -291,7 +394,7 @@
   }
 
   // ---- inscrição ----
-  function showErr(el, text) { el.textContent = text; el.classList.toggle('show', !!text); }
+  function showErr(el, text) { text = trErr(text); el.textContent = text; el.classList.toggle('show', !!text); }
 
   $('regForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -299,25 +402,25 @@
     showErr($('formErr'), '');
     const payload = {
       name: f.name.value, email: f.email.value, phone: f.phone.value, how_heard: f.how_heard.value,
-      seats, consent: $('consent').checked, website: f.website.value,
+      seats, consent: $('consent').checked, website: f.website.value, lang: f.pref_lang.value,
       accept_waitlist: acceptWaitlist || (status && status.remaining <= 0 && status.waitlist_enabled),
     };
-    if (payload.name.trim().length < 2) return showErr($('formErr'), 'Informe seu nome.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email.trim())) return showErr($('formErr'), 'Informe um e-mail válido.');
-    if (payload.phone.replace(/\D/g, '').length < 8) return showErr($('formErr'), 'Informe seu WhatsApp com código do país (ex.: +34 600 000 000).');
-    if (!payload.consent) return showErr($('formErr'), 'Marque a autorização de uso dos dados para continuar.');
-    const btn = $('submitBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Enviando…';
+    if (payload.name.trim().length < 2) return showErr($('formErr'), L('Informe seu nome.', 'Escribe tu nombre.'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.email.trim())) return showErr($('formErr'), L('Informe um e-mail válido.', 'Escribe un correo electrónico válido.'));
+    if (payload.phone.replace(/\D/g, '').length < 8) return showErr($('formErr'), L('Informe seu WhatsApp com código do país (ex.: +34 600 000 000).', 'Escribe tu WhatsApp con el prefijo del país (ej.: +34 600 000 000).'));
+    if (!payload.consent) return showErr($('formErr'), L('Marque a autorização de uso dos dados para continuar.', 'Marca la autorización de uso de los datos para continuar.'));
+    const btn = $('submitBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = L('Enviando…', 'Enviando…');
     const { ok, data } = await api('/register', { method: 'POST', body: JSON.stringify(payload) }).catch(() => ({ ok: false, data: { error: 'Sem conexão. Tente de novo.' } }));
     btn.disabled = false; btn.textContent = old;
     if (ok && data.ticket) {
-      openTicket(data.ticket, data.already ? 'Você já estava inscrito(a) com este e-mail — aqui está seu ingresso.' : data.email_sent ? `Enviamos uma cópia do ingresso para ${payload.email.trim()}. Confira também a caixa de spam.` : null);
+      openTicket(data.ticket, data.already ? L('Você já estava inscrito(a) com este e-mail — aqui está seu ingresso.', 'Ya estabas inscrito/a con este correo: aquí tienes tu entrada.') : data.email_sent ? L(`Enviamos uma cópia do ingresso para ${payload.email.trim()}. Confira também a caixa de spam.`, `Te hemos enviado una copia de la entrada a ${payload.email.trim()}. Revisa también la carpeta de spam.`) : null);
       return;
     }
     if (data.full && data.waitlist_enabled) {
       acceptWaitlist = true;
-      btn.textContent = 'Entrar na lista de espera';
+      btn.textContent = L('Entrar na lista de espera', 'Apuntarme a la lista de espera');
     }
-    showErr($('formErr'), data.error || 'Algo deu errado. Tente de novo.');
+    showErr($('formErr'), data.error || L('Algo deu errado. Tente de novo.', 'Algo ha fallado. Inténtalo de nuevo.'));
     loadStatus();
   });
 
@@ -327,7 +430,7 @@
   $('lookupForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const { ok, data } = await api('/lookup', { method: 'POST', body: JSON.stringify({ name: $('lname').value, email: $('lemail').value }) });
-    if (ok) openTicket(data.ticket); else showErr($('lookupErr'), data.error || 'Não encontrado.');
+    if (ok) openTicket(data.ticket); else showErr($('lookupErr'), data.error || L('Não encontrado.', 'No encontrado.'));
   });
 
   // ---- ingresso ----
@@ -335,34 +438,39 @@
 
   function openTicket(t, msg) {
     try { localStorage.setItem('manga_ticket', t.code); } catch {}
-    if (!location.pathname.endsWith('/t/' + t.code)) history.pushState({}, '', base + 't/' + t.code);
+    if (!location.pathname.endsWith('/t/' + t.code)) history.pushState({}, '', base + 't/' + t.code + (lang === 'es' ? '?lang=es' : ''));
     renderTicket(t, msg);
   }
 
   function renderTicket(t, msg) {
+    current = t;
     $('landing').classList.add('hidden'); $('ticketView').classList.remove('hidden');
     window.scrollTo(0, 0);
     $('tName').textContent = t.name;
-    $('tSeats').textContent = t.seats === 1 ? '1 lugar' : t.seats + ' lugares';
+    $('tSeats').textContent = t.seats === 1 ? L('1 lugar', '1 plaza') : t.seats + L(' lugares', ' plazas');
     $('tCode').textContent = t.code;
-    const badges = { confirmed: ['ok', 'Confirmado'], waitlist: ['wait', 'Lista de espera'], cancelled: ['no', 'Cancelado'] };
+    const badges = { confirmed: ['ok', L('Confirmado', 'Confirmada')], waitlist: ['wait', 'Lista de espera'], cancelled: ['no', L('Cancelado', 'Cancelada')] };
     let [cls, label] = badges[t.status] || ['', t.status];
-    if (t.checked_in) { cls = 'in'; label = 'Check-in feito ✓'; }
+    if (t.checked_in) { cls = 'in'; label = L('Check-in feito ✓', 'Ya ha entrado ✓'); }
     $('tBadge').innerHTML = `<span class="badge ${cls}">${label}</span>`;
     if (window.qrcode) { const qr = qrcode(0, 'M'); qr.addData(ticketUrl(t.code)); qr.make(); $('tQr').innerHTML = qr.createSvgTag({ margin: 0, scalable: true }); }
     $('tQr').classList.toggle('hidden', !window.qrcode);
     $('tQr').style.opacity = t.status === 'confirmed' ? 1 : .25;
-    $('tNote').textContent = {
+    $('tNote').textContent = (lang === 'es' ? {
+      confirmed: 'Haz una captura de pantalla o guarda este enlace. Muestra el QR en la puerta.',
+      waitlist: 'Estás en la lista de espera. Si se libera una plaza, el equipo se pondrá en contacto contigo y esta entrada aparecerá como Confirmada.',
+      cancelled: 'Esta inscripción ha sido cancelada.',
+    } : {
       confirmed: 'Faça uma captura de tela ou salve este link. Mostre o QR na entrada.',
       waitlist: 'Você está na lista de espera. Se abrir vaga, a equipe entra em contato — e este ingresso passa a aparecer como Confirmado.',
       cancelled: 'Esta inscrição foi cancelada.',
-    }[t.status] || '';
+    })[t.status] || '';
     $('cancelBtn').parentElement.classList.toggle('hidden', t.status === 'cancelled' || t.checked_in);
     $('cancelBtn').onclick = async () => {
-      if (!confirm('Cancelar sua inscrição e liberar o lugar?')) return;
+      if (!confirm(L('Cancelar sua inscrição e liberar o lugar?', '¿Cancelar tu inscripción y liberar la plaza?'))) return;
       const { ok, data } = await api('/ticket/' + t.code + '/cancel', { method: 'POST' });
-      if (ok) { try { localStorage.removeItem('manga_ticket'); } catch {} renderTicket(data.ticket, 'Inscrição cancelada. Obrigado por liberar o lugar!'); }
-      else alert(data.error || 'Não foi possível cancelar.');
+      if (ok) { try { localStorage.removeItem('manga_ticket'); } catch {} renderTicket(data.ticket, L('Inscrição cancelada. Obrigado por liberar o lugar!', 'Inscripción cancelada. ¡Gracias por liberar la plaza!')); }
+      else alert(trErr(data.error) || L('Não foi possível cancelar.', 'No se ha podido cancelar.'));
     };
     const m = $('ticketMsg'); m.textContent = msg || ''; m.classList.toggle('show', !!msg);
     $('icsBtn').href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics(t));
@@ -373,9 +481,9 @@
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vineyard Barcelona//Luciano Manga//PT', 'BEGIN:VEVENT',
       'UID:manga-' + t.code + '@vineyard-bcn', 'DTSTAMP:20261008T000000Z',
       'DTSTART:20270103T160000Z', 'DTEND:20270103T180000Z',
-      'SUMMARY:Música\\, Palavra e uma vida em comunhão', 'LOCATION:Vineyard Church Barcelona',
-      'DESCRIPTION:Encontro com Luciano Manga (ex-vocalista da Oficina G3). Ingresso ' + t.code + ' – ' + ticketUrl(t.code),
-      'BEGIN:VALARM', 'TRIGGER:-PT3H', 'ACTION:DISPLAY', 'DESCRIPTION:Luciano Manga hoje às 17h', 'END:VALARM',
+      L('SUMMARY:Música\\, Palavra e uma vida em comunhão', 'SUMMARY:Luciano Manga en Barcelona'), 'LOCATION:Vineyard Church Barcelona',
+      L('DESCRIPTION:Encontro com Luciano Manga (ex-vocalista da Oficina G3). Ingresso ', 'DESCRIPTION:Encuentro con Luciano Manga (exvocalista de Oficina G3). Entrada ') + t.code + ' – ' + ticketUrl(t.code),
+      'BEGIN:VALARM', 'TRIGGER:-PT3H', 'ACTION:DISPLAY', L('DESCRIPTION:Luciano Manga hoje às 17h', 'DESCRIPTION:Luciano Manga hoy a las 17:00 h'), 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   }
 
@@ -395,7 +503,7 @@
     g.fillText('VINEYARD CHURCH BARCELONA', W / 2, 110);
     g.fillStyle = '#f4f7fb'; g.font = '120px Anton, Impact, sans-serif'; g.fillText('LUCIANO', W / 2, 250);
     g.fillStyle = '#ffd21f'; g.font = '120px "Permanent Marker", Anton, sans-serif'; g.fillText('MANGA', W / 2, 380);
-    g.fillStyle = '#e9eef6'; g.font = '600 44px Caveat, cursive'; g.fillText('“Música, Palavra e uma vida em comunhão.”', W / 2, 460);
+    g.fillStyle = '#e9eef6'; g.font = '600 44px Caveat, cursive'; g.fillText(L('“Música, Palavra e uma vida em comunhão.”', '“Música, Palabra y una vida en comunión.”'), W / 2, 460);
     // cartão
     const x = 70, y = 520, w = W - 140, h = 960;
     g.fillStyle = '#fbf8ec'; rr(x, y, w, h, 36); g.fill();
@@ -403,9 +511,9 @@
     g.textAlign = 'left'; g.fillStyle = '#0a1626';
     g.font = '700 54px Inter, sans-serif'; g.fillText(t.name.length > 28 ? t.name.slice(0, 27) + '…' : t.name, x + 60, y + 120);
     g.fillStyle = '#3a4a5e'; g.font = '500 38px Inter, sans-serif';
-    g.fillText((t.seats === 1 ? '1 lugar' : t.seats + ' lugares') + '  ·  Domingo, 3 de janeiro', x + 60, y + 185);
-    g.fillText('17h às 19h  ·  Vineyard Church Barcelona', x + 60, y + 240);
-    const label = { confirmed: 'CONFIRMADO', waitlist: 'LISTA DE ESPERA', cancelled: 'CANCELADO' }[t.status] || '';
+    g.fillText((t.seats === 1 ? L('1 lugar', '1 plaza') : t.seats + L(' lugares', ' plazas')) + L('  ·  Domingo, 3 de janeiro', '  ·  Domingo, 3 de enero'), x + 60, y + 185);
+    g.fillText(L('17h às 19h', '17:00 a 19:00 h') + '  ·  Vineyard Church Barcelona', x + 60, y + 240);
+    const label = { confirmed: L('CONFIRMADO', 'CONFIRMADA'), waitlist: 'LISTA DE ESPERA', cancelled: L('CANCELADO', 'CANCELADA') }[t.status] || '';
     g.fillStyle = t.status === 'confirmed' ? '#0d7a48' : '#a12a2a'; g.font = '800 32px Inter, sans-serif'; g.fillText(label, x + 60, y + 305);
     // QR
     const qs = 420, qx = (W - qs) / 2, qy = y + 350;
@@ -417,10 +525,10 @@
       for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (q.isDark(r, col)) g.fillRect(qx + col * cell, qy + r * cell, Math.ceil(cell), Math.ceil(cell));
     }
     // código
-    g.textAlign = 'center'; g.fillStyle = '#3a4a5e'; g.font = '700 28px Inter, sans-serif'; g.fillText('CÓDIGO', W / 2, y + h - 110);
+    g.textAlign = 'center'; g.fillStyle = '#3a4a5e'; g.font = '700 28px Inter, sans-serif'; g.fillText(L('CÓDIGO', 'CÓDIGO'), W / 2, y + h - 110);
     g.fillStyle = '#0a1626'; g.font = '700 72px Menlo, Consolas, monospace'; g.fillText(t.code.split('').join(' '), W / 2, y + h - 35);
     // rodapé
-    g.fillStyle = '#f4f7fb'; g.font = '56px Anton, Impact, sans-serif'; g.fillText('PALAVRA  •  COMUNHÃO', W / 2, H - 50);
+    g.fillStyle = '#f4f7fb'; g.font = '56px Anton, Impact, sans-serif'; g.fillText(L('PALAVRA  •  COMUNHÃO', 'PALABRA  •  COMUNIÓN'), W / 2, H - 50);
     c.toBlob((blob) => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = `entrada-luciano-manga-${t.code}.png`;
@@ -428,7 +536,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 5000);
     }, 'image/png');
   }
-  $('backHome').onclick = (e) => { e.preventDefault(); history.pushState({}, '', base); route(); };
+  $('backHome').onclick = (e) => { e.preventDefault(); current = null; history.pushState({}, '', base + (lang === 'es' ? '?lang=es' : '')); route(); };
 
   async function route() {
     const m = location.pathname.match(/\/t\/([A-Za-z0-9]+)\/?$/);
@@ -437,6 +545,7 @@
       if (ok) return renderTicket(data.ticket);
       history.replaceState({}, '', base);
     }
+    current = null;
     $('ticketView').classList.add('hidden'); $('landing').classList.remove('hidden');
     loadStatus();
   }

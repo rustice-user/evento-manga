@@ -191,12 +191,15 @@
       if (r.status === 'waitlist') acts.push(`<button class="btn sm primary" data-a="promote" data-c="${r.code}">Confirmar</button>`);
       if (r.status !== 'cancelled') acts.push(`<button class="btn sm" data-a="cancel" data-c="${r.code}">Cancelar</button>`);
       else acts.push(`<button class="btn sm" data-a="restore" data-c="${r.code}">Restaurar</button>`);
-      return `<tr class="${r.status}"><td class="code">${esc(r.code)}</td><td><b>${esc(r.name)}</b>${dup}${r.how_heard ? `<div class="muted" style="font-size:12px">${esc(r.how_heard)}</div>` : ''}</td><td>${r.seats}</td>
+      return `<tr class="${r.status}"><td class="code">${esc(r.code)}</td><td><b>${esc(r.name)}</b>${dup}${r.how_heard || r.lang ? `<div class="muted" style="font-size:12px">${[r.how_heard, r.lang ? { pt: '🇧🇷 Português', es: '🇪🇸 Español', ambos: '🇧🇷🇪🇸 Entende os dois' }[r.lang] : ''].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</td><td>${r.seats}</td>
         <td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a>${r.phone ? `<div>${wa ? `<a href="${wa}" target="_blank" rel="noopener">${esc(r.phone)}</a>` : esc(r.phone)}</div>` : ''}</td>
         <td>${status}</td><td class="muted">${fmt(r.created_at)}</td><td><div class="acts">${acts.join('')}</div></td></tr>`;
     }).join('') || `<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">Nenhuma inscrição.</td></tr>`;
     const people = list.filter((r) => r.status !== 'cancelled').reduce((a, r) => a + r.seats, 0);
-    $('count').textContent = `${list.length} inscrição(ões) · ${people} pessoa(s)`;
+    const active = list.filter((r) => r.status !== 'cancelled');
+    const byLang = (l) => active.filter((r) => r.lang === l).reduce((a, r) => a + r.seats, 0);
+    const es = byLang('es'), both = byLang('ambos');
+    $('count').textContent = `${list.length} inscrição(ões) · ${people} pessoa(s)` + (es || both ? ` · 🇪🇸 ${es} só espanhol, ${both} entendem os dois` : '');
   }
   $('q').oninput = renderRows; $('filter').onchange = renderRows;
 
@@ -252,7 +255,7 @@
 
   // ---- CSV ----
   $('csv').onclick = () => {
-    const cols = ['code', 'name', 'email', 'phone', 'seats', 'status', 'how_heard', 'created_at', 'checked_in_at', 'cancelled_at'];
+    const cols = ['code', 'name', 'email', 'phone', 'seats', 'status', 'how_heard', 'lang', 'created_at', 'checked_in_at', 'cancelled_at'];
     const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const csv = '﻿' + [cols.join(';'), ...regs.map((r) => cols.map((c) => q(r[c])).join(';'))].join('\r\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
