@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luciano Manga em Barcelona · Inscrição</title>
-<meta name="description" content="3 de janeiro, 17h às 19h, Vineyard Church Barcelona. Entrada gratuita com inscrição — Palavra, comunhão e uma conversa com Luciano Manga, ex-vocalista da Oficina G3.">
+<meta name="description" content="3 de janeiro, 17h às 19h, Vineyard Church Barcelona (Carrer del Maresme, 129). Entrada gratuita com inscrição — Palavra, comunhão e uma conversa com Luciano Manga, ex-vocalista da Oficina G3.">
 <meta property="og:title" content="Luciano Manga em Barcelona · 3 de janeiro">
 <meta property="og:description" content="Entrada gratuita, vagas limitadas. Garanta a sua!">
 <meta property="og:image" content="%POSTER_URL%">
@@ -140,7 +140,7 @@
         <div class="facts">
           <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i18n="fDate">Dom, 3 de janeiro</span></div>
           <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-i18n="fTime">17h às 19h</span></div>
-          <a class="fact alt" href="https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Vineyard Church Barcelona</a>
+          <a class="fact alt" href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Maresme+129+08019+Barcelona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Vineyard Church Barcelona<br><small style="font-weight:500">Carrer del Maresme, 129, 08019 Barcelona</small></span></a>
         </div>
         <div class="meter" id="meter" aria-live="polite">
           <div class="row"><span data-i18n="free">Entrada <b style="color:var(--ink)">gratuita</b> · vagas limitadas</span><span id="meterOpen"></span></div>
@@ -218,6 +218,7 @@
           <div class="who" id="tName"></div>
           <div class="meta" id="tSeats"></div>
           <div class="meta" data-i18n="tWhen">Dom, 3 de janeiro · 17h às 19h</div>
+          <div class="meta">Carrer del Maresme, 129</div>
           <div style="margin-top:10px" id="tBadge"></div>
         </div>
         <div class="qr" id="tQr" aria-label="QR code do ingresso"></div>
@@ -230,7 +231,7 @@
     <div class="tactions no-print">
       <button class="btn primary" id="dlBtn" type="button" data-i18n="dl">Baixar entrada (imagem)</button>
       <a class="btn ghost" id="icsBtn" href="#" download="luciano-manga-barcelona.ics" data-i18n="ics">Adicionar ao calendário</a>
-      <a class="btn ghost" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona" target="_blank" rel="noopener" data-i18n="map">Como chegar</a>
+      <a class="btn ghost" id="mapBtn" href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Maresme+129+08019+Barcelona" target="_blank" rel="noopener" data-i18n="map">Como chegar</a>
       <a class="btn ghost" id="shareTicket" href="#" data-i18n="invite">Convidar amigos</a>
       <button class="btn ghost" id="printBtn" type="button" data-i18n="print">Imprimir</button>
     </div>
@@ -313,7 +314,7 @@
   const META = {
     pt: { title: document.title, desc: document.querySelector('meta[name=description]').content, alt: $('poster') ? $('poster').alt : '' },
     es: { title: 'Luciano Manga en Barcelona · Inscripción',
-          desc: '3 de enero, de 17:00 a 19:00 h, Vineyard Church Barcelona. Entrada gratuita con inscripción: Palabra, comunión y una conversación con Luciano Manga, exvocalista de Oficina G3.',
+          desc: '3 de enero, de 17:00 a 19:00 h, Vineyard Church Barcelona (Carrer del Maresme, 129). Entrada gratuita con inscripción: Palabra, comunión y una conversación con Luciano Manga, exvocalista de Oficina G3.',
           alt: 'Cartel: Luciano Manga, exvocalista de Oficina G3, 3 de enero, de 17:00 a 19:00 h, Vineyard Church Barcelona' },
   };
   let lang = (() => {
@@ -334,8 +335,8 @@
     document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     if (!$('pref').dataset.touched) $('pref').value = lang;
     const link = siteUrl + (lang === 'es' ? '?lang=es' : '');
-    const shareText = L(`Oi! Dia 3 de janeiro, 17h, tem um encontro com Luciano Manga (ex-vocalista da Oficina G3) na Vineyard Church Barcelona. Entrada gratuita, mas precisa se inscrever: ${link}`,
-      `¡Hola! El domingo 3 de enero, a las 17:00 h, hay un encuentro con Luciano Manga (exvocalista de Oficina G3) en Vineyard Church Barcelona. La entrada es gratuita, pero hay que inscribirse: ${link}`);
+    const shareText = L(`Oi! Dia 3 de janeiro, 17h, tem um encontro com Luciano Manga (ex-vocalista da Oficina G3) na Vineyard Church Barcelona (Carrer del Maresme, 129). Entrada gratuita, mas precisa se inscrever: ${link}`,
+      `¡Hola! El domingo 3 de enero, a las 17:00 h, hay un encuentro con Luciano Manga (exvocalista de Oficina G3) en Vineyard Church Barcelona (Carrer del Maresme, 129). La entrada es gratuita, pero hay que inscribirse: ${link}`);
     $('shareBtn').href = wa(shareText); $('shareBtn').target = '_blank';
     $('shareTicket').href = wa(shareText); $('shareTicket').target = '_blank';
   }
@@ -481,7 +482,7 @@
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vineyard Barcelona//Luciano Manga//PT', 'BEGIN:VEVENT',
       'UID:manga-' + t.code + '@vineyard-bcn', 'DTSTAMP:20261008T000000Z',
       'DTSTART:20270103T160000Z', 'DTEND:20270103T180000Z',
-      L('SUMMARY:Música\\, Palavra e uma vida em comunhão', 'SUMMARY:Luciano Manga en Barcelona'), 'LOCATION:Vineyard Church Barcelona',
+      L('SUMMARY:Música\\, Palavra e uma vida em comunhão', 'SUMMARY:Luciano Manga en Barcelona'), 'LOCATION:Vineyard Church Barcelona\\, Carrer del Maresme 129\\, 08019 Barcelona',
       L('DESCRIPTION:Encontro com Luciano Manga (ex-vocalista da Oficina G3). Ingresso ', 'DESCRIPTION:Encuentro con Luciano Manga (exvocalista de Oficina G3). Entrada ') + t.code + ' – ' + ticketUrl(t.code),
       'BEGIN:VALARM', 'TRIGGER:-PT3H', 'ACTION:DISPLAY', L('DESCRIPTION:Luciano Manga hoje às 17h', 'DESCRIPTION:Luciano Manga hoy a las 17:00 h'), 'END:VALARM',
       'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
@@ -512,7 +513,7 @@
     g.font = '700 54px Inter, sans-serif'; g.fillText(t.name.length > 28 ? t.name.slice(0, 27) + '…' : t.name, x + 60, y + 120);
     g.fillStyle = '#3a4a5e'; g.font = '500 38px Inter, sans-serif';
     g.fillText((t.seats === 1 ? L('1 lugar', '1 plaza') : t.seats + L(' lugares', ' plazas')) + L('  ·  Domingo, 3 de janeiro', '  ·  Domingo, 3 de enero'), x + 60, y + 185);
-    g.fillText(L('17h às 19h', '17:00 a 19:00 h') + '  ·  Vineyard Church Barcelona', x + 60, y + 240);
+    g.fillText(L('17h às 19h', '17:00 a 19:00 h') + '  ·  Carrer del Maresme, 129', x + 60, y + 240);
     const label = { confirmed: L('CONFIRMADO', 'CONFIRMADA'), waitlist: 'LISTA DE ESPERA', cancelled: L('CANCELADO', 'CANCELADA') }[t.status] || '';
     g.fillStyle = t.status === 'confirmed' ? '#0d7a48' : '#a12a2a'; g.font = '800 32px Inter, sans-serif'; g.fillText(label, x + 60, y + 305);
     // QR

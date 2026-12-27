@@ -7,7 +7,7 @@ const REPLY_TO = process.env.EMAIL_REPLY_TO || FROM;
 export const emailEnabled = () => !!(API_KEY && FROM);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const MAPS = 'https://www.google.com/maps/search/?api=1&query=Vineyard+Church+Barcelona';
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=Carrer+del+Maresme+129+08019+Barcelona';
 
 function html({ name, code, seats, status, url, es }) {
   const confirmed = status === 'confirmed';
@@ -27,7 +27,7 @@ function html({ name, code, seats, status, url, es }) {
   <p style="margin:0 0 12px;font-size:17px">${L('Olá', '¡Hola')}, <b>${esc(name.split(' ')[0])}</b>!</p>
   <p style="margin:0 0 18px;font-size:15px;line-height:1.5">${intro}</p>
   <table role="presentation" width="100%" style="background:#f6f1de;border-radius:12px"><tr><td style="padding:16px 18px;font-size:15px;line-height:1.7">
-    <b>📅 ${L('Domingo, 3 de janeiro', 'Domingo, 3 de enero')}</b><br>🕔 ${L('17h às 19h', 'De 17:00 a 19:00 h')}<br>📍 <a href="${MAPS}" style="color:#0a1626">Vineyard Church Barcelona</a><br>
+    <b>📅 ${L('Domingo, 3 de janeiro', 'Domingo, 3 de enero')}</b><br>🕔 ${L('17h às 19h', 'De 17:00 a 19:00 h')}<br>📍 <a href="${MAPS}" style="color:#0a1626">Vineyard Church Barcelona, Carrer del Maresme, 129</a><br>
     👥 ${seats} ${seats === 1 ? L('lugar', 'plaza') : L('lugares', 'plazas')} · ${esc(name)}
   </td></tr></table>
   ${confirmed ? `<p style="text-align:center;margin:22px 0 6px"><img src="${qr}" width="220" height="220" alt="${L('QR code do ingresso', 'Código QR de la entrada')}" style="display:inline-block"></p>` : ''}
